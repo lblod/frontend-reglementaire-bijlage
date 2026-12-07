@@ -328,7 +328,7 @@ export default class TemplateManagementIndexController extends Controller {
   get selectedTemplates() {
     return [...this.selectedTemplateUris].map(
       (uri) =>
-        this.model.documentContainer.find(
+        this.model.documentContainers.find(
           (template) => template.uri === uri,
         ) as DocumentContainerModel,
     );
@@ -364,7 +364,7 @@ export default class TemplateManagementIndexController extends Controller {
     const value = target.value;
     if (target.checked) {
       if (event.shiftKey && this.lastCheckedTemplateUri) {
-        const documentContainers = [...this.model.documentContainer];
+        const documentContainers = [...this.model.documentContainers];
         const index1 = documentContainers.findIndex(
           (container) => container.uri === this.lastCheckedTemplateUri,
         );
@@ -393,7 +393,7 @@ export default class TemplateManagementIndexController extends Controller {
 
   onSelectAllChange = (event: Event) => {
     if ((event.target as HTMLInputElement).checked) {
-      const documentContainers = [...this.model.documentContainer];
+      const documentContainers = [...this.model.documentContainers];
       const containerUris = documentContainers.flatMap(
         (container) => container.uri ?? [],
       );

@@ -51,7 +51,7 @@ export default class TemplateManagementIndexRoute extends Route {
       ? { 'template-info': { tags: { ':id:': params.templateTags.join(',') } } }
       : ({} as Record<string, never>);
 
-    const [documentContainer, selectedTags] = await Promise.all([
+    const [documentContainers, selectedTags] = await Promise.all([
       this.store.query<DocumentContainerModel>('document-container', {
         filter: {
           folder: {
@@ -74,7 +74,7 @@ export default class TemplateManagementIndexRoute extends Route {
     ]);
 
     return {
-      documentContainer,
+      documentContainers,
       selectedTags,
     };
   }
