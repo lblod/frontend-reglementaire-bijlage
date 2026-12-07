@@ -1,5 +1,15 @@
 # frontend-reglementaire-bijlage
 
+## 9.39.0
+
+### Minor Changes
+
+- [#371](https://github.com/lblod/frontend-reglementaire-bijlage/pull/371) [`9e80ca8e7d42ed909d480da1b3a9044b0122f825`](https://github.com/lblod/frontend-reglementaire-bijlage/commit/9e80ca8e7d42ed909d480da1b3a9044b0122f825) Thanks [@kobemertens](https://github.com/kobemertens)! - Refactor all confirmation modals to use a single confirm-modal component
+
+- [#373](https://github.com/lblod/frontend-reglementaire-bijlage/pull/373) [`f54f6e8478827196369a1d3a49a91a4d6a76e06a`](https://github.com/lblod/frontend-reglementaire-bijlage/commit/f54f6e8478827196369a1d3a49a91a4d6a76e06a) Thanks [@kobemertens](https://github.com/kobemertens)! - Use new `gn:TemplateInfo` to attach tags to templates
+
+- [#370](https://github.com/lblod/frontend-reglementaire-bijlage/pull/370) [`00b4d194e6921550bb26fb402771bb18ccdce439`](https://github.com/lblod/frontend-reglementaire-bijlage/commit/00b4d194e6921550bb26fb402771bb18ccdce439) Thanks [@kobemertens](https://github.com/kobemertens)! - Adds bulk edit to templates, codelists and snippet-lists
+
 ## 9.38.1
 
 ### Patch Changes
