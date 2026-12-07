@@ -19,5 +19,5 @@ export default class TemplateInfoModel extends Model {
     inverse: 'templateInfos',
     async: true,
   })
-  declare tags: AsyncHasMany<DocumentContainerModel>;
+  declare tags: AsyncHasMany<Tag>;
 }
