@@ -228,7 +228,7 @@ export default class TemplateManagementIndexController extends Controller {
 
     this.documentContainer.set('currentVersion', this.editorDocument);
 
-    await this.tagManager.setTags(this.templateInfo, this.tagsToCreate)
+    await this.tagManager.setTags(this.templateInfo, this.tagsToCreate);
     await this.templateInfo.save();
 
     this.documentContainer.set('templateInfo', this.templateInfo);
@@ -262,7 +262,10 @@ export default class TemplateManagementIndexController extends Controller {
   };
 
   saveBulkEdit = task(async (changeset: { add: Tag[]; remove: Tag[] }) => {
-    await this.tagManager.applyBulkEdit(this.selectedTemplates, changeset);
+    const selectedTemplateInfos = await Promise.all(
+      this.selectedTemplates.map((template) => template.templateInfo),
+    ) as TemplateInfoModel[] // A template should always have a templateInfo;
+    await this.tagManager.applyBulkEdit(selectedTemplateInfos, changeset);
     this.closeBulkEditModal();
   });
 
@@ -341,7 +344,7 @@ export default class TemplateManagementIndexController extends Controller {
         this.selectedTemplates.map(async (template) => {
           const templateInfo = await template.templateInfo;
           if (!templateInfo) return;
-          return await templateInfo.tags
+          return await templateInfo.tags;
         }),
       ),
     );
