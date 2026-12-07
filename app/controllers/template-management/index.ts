@@ -24,6 +24,7 @@ import Template from 'frontend-reglementaire-bijlage/models/template';
 import EditorDocumentFolderModel from 'frontend-reglementaire-bijlage/models/editor-document-folder';
 import type { ModelFrom } from 'frontend-reglementaire-bijlage/utils/type-utils';
 import type TemplateManagementIndexRoute from 'frontend-reglementaire-bijlage/routes/template-management/index';
+import TemplateInfoModel from 'frontend-reglementaire-bijlage/models/template-info';
 import { cached } from '@glimmer/tracking';
 import { getPromiseState } from 'reactiveweb/get-promise-state';
 
@@ -62,6 +63,7 @@ export default class TemplateManagementIndexController extends Controller {
   @tracked templateTags: string[] = [];
   @tracked isReadMode = true;
 
+  templateInfo: TemplateInfoModel | null = null;
   @tracked createTemplateModalIsOpen = false;
   @tracked removeTemplateModalIsOpen = false;
   @tracked bulkEditModalIsOpen = false;
@@ -91,7 +93,9 @@ export default class TemplateManagementIndexController extends Controller {
     documentContainer: DocumentContainerModel,
     tags: Tag[],
   ) => {
-    await this.tagManager.setTags(documentContainer, tags);
+    const templateInfo = await documentContainer.templateInfo;
+    if (!templateInfo) return;
+    await this.tagManager.setTags(templateInfo, tags);
   };
 
   resetFilters = () => {
@@ -165,6 +169,10 @@ export default class TemplateManagementIndexController extends Controller {
   };
 
   startCreateTemplateFlow = () => {
+    const templateInfo = this.store.createRecord<TemplateInfoModel>(
+      'template-info',
+      {},
+    );
     const documentContainer = this.store.createRecord<DocumentContainerModel>(
       'document-container',
       {},
@@ -180,6 +188,7 @@ export default class TemplateManagementIndexController extends Controller {
     );
     this.editorDocument = editorDocument;
     this.documentContainer = documentContainer;
+    this.templateInfo = templateInfo;
 
     this.createTemplateModalIsOpen = true;
   };
@@ -202,12 +211,10 @@ export default class TemplateManagementIndexController extends Controller {
     if (
       !this.editorDocument ||
       !this.documentContainer ||
+      !this.templateInfo ||
       !this.templateTypeToCreate?.folder
     )
       return;
-
-    // Store all new tags
-    await this.tagManager.saveTags(this.tagsToCreate);
 
     await this.editorDocument.save();
 
@@ -221,7 +228,10 @@ export default class TemplateManagementIndexController extends Controller {
 
     this.documentContainer.set('currentVersion', this.editorDocument);
 
-    this.documentContainer.set('tags', this.tagsToCreate);
+    await this.tagManager.setTags(this.templateInfo, this.tagsToCreate);
+    await this.templateInfo.save();
+
+    this.documentContainer.set('templateInfo', this.templateInfo);
     await this.documentContainer.save();
 
     this.editorDocument.set('documentContainer', this.documentContainer);
@@ -252,7 +262,10 @@ export default class TemplateManagementIndexController extends Controller {
   };
 
   saveBulkEdit = task(async (changeset: { add: Tag[]; remove: Tag[] }) => {
-    await this.tagManager.applyBulkEdit(this.selectedTemplates, changeset);
+    const selectedTemplateInfos = await Promise.all(
+      this.selectedTemplates.map((template) => template.templateInfo),
+    ) as TemplateInfoModel[] // A template should always have a templateInfo;
+    await this.tagManager.applyBulkEdit(selectedTemplateInfos, changeset);
     this.closeBulkEditModal();
   });
 
@@ -318,7 +331,7 @@ export default class TemplateManagementIndexController extends Controller {
   get selectedTemplates() {
     return [...this.selectedTemplateUris].map(
       (uri) =>
-        this.model.documentContainer.find(
+        this.model.documentContainers.find(
           (template) => template.uri === uri,
         ) as DocumentContainerModel,
     );
@@ -328,7 +341,11 @@ export default class TemplateManagementIndexController extends Controller {
   get selectedTemplateTags() {
     return getPromiseState(
       Promise.all(
-        this.selectedTemplates.map(async (template) => await template.tags),
+        this.selectedTemplates.map(async (template) => {
+          const templateInfo = await template.templateInfo;
+          if (!templateInfo) return;
+          return await templateInfo.tags;
+        }),
       ),
     );
   }
@@ -350,7 +367,7 @@ export default class TemplateManagementIndexController extends Controller {
     const value = target.value;
     if (target.checked) {
       if (event.shiftKey && this.lastCheckedTemplateUri) {
-        const documentContainers = [...this.model.documentContainer];
+        const documentContainers = [...this.model.documentContainers];
         const index1 = documentContainers.findIndex(
           (container) => container.uri === this.lastCheckedTemplateUri,
         );
@@ -379,7 +396,7 @@ export default class TemplateManagementIndexController extends Controller {
 
   onSelectAllChange = (event: Event) => {
     if ((event.target as HTMLInputElement).checked) {
-      const documentContainers = [...this.model.documentContainer];
+      const documentContainers = [...this.model.documentContainers];
       const containerUris = documentContainers.flatMap(
         (container) => container.uri ?? [],
       );

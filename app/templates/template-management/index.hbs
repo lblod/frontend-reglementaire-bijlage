@@ -17,7 +17,7 @@
   </m.sidebar>
   <m.content @scroll={{true}}>
     <AuDataTable
-      @content={{this.model.documentContainer}}
+      @content={{this.model.documentContainers}}
       @isLoading={{this.isLoadingModel}}
       @noDataMessage={{t "template-management.no-data-message"}}
       @sort={{this.sort}}
@@ -135,7 +135,7 @@
               documentContainer.currentVersion.updatedOn
             }}</td>
           <td>
-            {{#let (await documentContainer.tags) as |tags|}}
+            {{#let (await documentContainer.templateInfo.tags) as |tags|}}
               {{#if this.isReadMode}}
                 {{#if tags}}
                   <Common::Tags::CollapsibleTagList @tags={{sort-tags tags}} />
