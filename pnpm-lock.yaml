@@ -157,11 +157,19 @@ importers:
         specifier: 0.14.0
         version: 0.14.0(c55dbe588b1f8471afaf0886294fa47e)
       '@lblod/ember-rdfa-editor':
+<<<<<<< HEAD
         specifier: 13.20.1
         version: 13.20.1(b4fec9d46e9e0b7eb3c03ee5e159c7ba)
       '@lblod/ember-rdfa-editor-lblod-plugins':
         specifier: 39.4.0
         version: 39.4.0(d4ed3298ddb481ba698f78c354f2d82e)
+=======
+        specifier: 13.20.0
+        version: 13.20.0(3c685f07a66bcd591baee7dad53dbaf8)
+      '@lblod/ember-rdfa-editor-lblod-plugins':
+        specifier: 39.6.0
+        version: 39.6.0(e8628b246f6d27aac663a7ba248eb376)
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
       '@release-it-plugins/lerna-changelog':
         specifier: ^6.0.0
         version: 6.1.0(bluebird@3.7.2)(release-it@16.3.0(encoding@0.1.13)(supports-color@8.1.1)(typescript@5.9.3))(supports-color@8.1.1)
@@ -1774,8 +1782,13 @@ packages:
       ember-simple-auth: '>= 6.0.0'
       ember-source: '>= 4.0.0'
 
+<<<<<<< HEAD
   '@lblod/ember-rdfa-editor-lblod-plugins@39.4.0':
     resolution: {integrity: sha512-IAysyZqlqEsCeNtRlnoZ0wQcSLNKAY3cS4Kz1PZNScPdQ89ajrvPiI/uS1l0WivOxsN1hKGEXTD9pSFt3qERaA==}
+=======
+  '@lblod/ember-rdfa-editor-lblod-plugins@39.6.0':
+    resolution: {integrity: sha512-EhYd40ADCx+myDIUSo0WYk1Qf4mULHFvP1hVGx/2igfVqLg2AAgl7SW+pewuSvinqqsWyCKOd1LOjhC4LwXUlg==}
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
     engines: {node: '>= 18'}
     peerDependencies:
       '@appuniversum/ember-appuniversum': ^3.12.0 || ^4.0.0
@@ -1798,8 +1811,13 @@ packages:
       ember-template-imports:
         optional: true
 
+<<<<<<< HEAD
   '@lblod/ember-rdfa-editor@13.20.1':
     resolution: {integrity: sha512-eJukrQpDJX4wzc6Kj3ctdgp0BScbicc5Sd8C8lAOkutzL4mq54wt/nMoOXY5NZvWnoRen0BUuoMkq/2jtJhP8A==}
+=======
+  '@lblod/ember-rdfa-editor@13.20.0':
+    resolution: {integrity: sha512-qQf8zoxjmdgi7XJZAehBthXHlzOSBhWXsV4JEdwSZCr/JnrvEbDBONpTzioI56Q2Ey8/M9uEUu1I8N4BriPlsg==}
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
     peerDependencies:
       '@appuniversum/ember-appuniversum': ^3.11.0 || ^4.2.1
       '@ember/test-helpers': ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
@@ -12131,7 +12149,11 @@ snapshots:
       - '@babel/core'
       - supports-color
 
+<<<<<<< HEAD
   '@lblod/ember-rdfa-editor-lblod-plugins@39.4.0(d4ed3298ddb481ba698f78c354f2d82e)':
+=======
+  '@lblod/ember-rdfa-editor-lblod-plugins@39.6.0(e8628b246f6d27aac663a7ba248eb376)':
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
     dependencies:
       '@appuniversum/ember-appuniversum': 4.2.2(@babel/core@7.29.7(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(patch_hash=a4e20cda60b0a90f13d20309583b6b6b01b32cd3d711b9d1461a7ffa70316644)(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(clean-css@5.3.3)(postcss@8.5.1)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.111.1(clean-css@5.3.3)(postcss@8.5.1)(uglify-js@3.19.3)))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(supports-color@8.1.1)(tracked-built-ins@4.1.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))
       '@babel/core': 7.29.7(supports-color@8.1.1)
@@ -12140,9 +12162,15 @@ snapshots:
       '@codemirror/view': 6.39.12
       '@curvenote/prosemirror-utils': 1.0.5(prosemirror-model@1.25.9)(prosemirror-state@1.4.4)
       '@ember/string': 3.1.1(supports-color@8.1.1)
+<<<<<<< HEAD
       '@embroider/macros': 1.20.5(@glint/template@1.9.0)(supports-color@8.1.1)
       '@lblod/ember-rdfa-editor': 13.20.1(b4fec9d46e9e0b7eb3c03ee5e159c7ba)
       '@lblod/lib-decision-shapes': 0.0.25(@babel/core@7.29.7(supports-color@8.1.1))(@jest/transform@30.0.4(supports-color@8.1.1))(@jest/types@30.0.1)(babel-jest@30.0.4(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(jest-util@30.0.2)(jest@30.0.4(@types/node@25.5.0)(node-notifier@10.0.1)(supports-color@8.1.1))(typescript@5.9.3)
+=======
+      '@embroider/macros': 1.20.5(@glint/template@1.7.4)(supports-color@8.1.1)
+      '@lblod/ember-rdfa-editor': 13.20.0(3c685f07a66bcd591baee7dad53dbaf8)
+      '@lblod/lib-decision-shapes': 0.0.25(@babel/core@7.29.0(supports-color@8.1.1))(@jest/transform@30.0.4(supports-color@8.1.1))(@jest/types@30.0.1)(babel-jest@30.0.4(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(jest-util@30.0.2)(jest@30.0.4(@types/node@25.5.0)(node-notifier@10.0.1)(supports-color@8.1.1))(typescript@5.9.3)
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
       '@lblod/marawa': 0.8.0-beta.6
       '@lblod/template-uuid-instantiator': 1.0.3
       '@rdfjs/data-model': 2.1.0
@@ -12200,7 +12228,11 @@ snapshots:
       - web-streams-polyfill
       - webpack
 
+<<<<<<< HEAD
   '@lblod/ember-rdfa-editor@13.20.1(b4fec9d46e9e0b7eb3c03ee5e159c7ba)':
+=======
+  '@lblod/ember-rdfa-editor@13.20.0(3c685f07a66bcd591baee7dad53dbaf8)':
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
     dependencies:
       '@appuniversum/ember-appuniversum': 4.2.2(@babel/core@7.29.7(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(patch_hash=a4e20cda60b0a90f13d20309583b6b6b01b32cd3d711b9d1461a7ffa70316644)(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(clean-css@5.3.3)(postcss@8.5.1)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.111.1(clean-css@5.3.3)(postcss@8.5.1)(uglify-js@3.19.3)))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(supports-color@8.1.1)(tracked-built-ins@4.1.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))
       '@codemirror/commands': 6.10.1
@@ -15819,7 +15851,11 @@ snapshots:
 
   ember-cached-decorator-polyfill@1.0.2(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(patch_hash=a4e20cda60b0a90f13d20309583b6b6b01b32cd3d711b9d1461a7ffa70316644)(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(clean-css@5.3.3)(postcss@8.5.1)(uglify-js@3.19.3)))(supports-color@8.1.1):
     dependencies:
+<<<<<<< HEAD
       '@embroider/macros': 1.20.5(@glint/template@1.9.0)(supports-color@8.1.1)
+=======
+      '@embroider/macros': 1.20.5(@glint/template@1.7.4)(supports-color@8.1.1)
+>>>>>>> 4e128f1 (bump plugins and implement structure-dnd plugin)
       '@glimmer/tracking': 1.1.2
       babel-import-util: 1.4.1
       ember-cache-primitive-polyfill: 1.0.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)

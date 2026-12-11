@@ -160,6 +160,7 @@ import {
 } from '@lblod/ember-rdfa-editor/core/say-data-factory';
 import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/contextual-actions';
 import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import type Store from 'frontend-reglementaire-bijlage/services/store';
 import type CurrentSessionService from 'frontend-reglementaire-bijlage/services/current-session';
 import type MuTaskService from 'frontend-reglementaire-bijlage/services/mu-task';
@@ -439,6 +440,7 @@ export default class SnippetManagementEditSnippetController extends Controller {
       editableNodePlugin(),
       variableAutofillerPlugin(this.config.autofilledVariable),
       locationModalsPlugin(),
+      structureDndPlugin(),
     ];
   }
 
