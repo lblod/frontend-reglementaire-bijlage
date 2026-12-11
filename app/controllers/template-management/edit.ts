@@ -191,6 +191,7 @@ const GEMEENTE_CLASSIFICATION_URI =
   'http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001';
 
 import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/contextual-actions';
 import type Tag from 'frontend-reglementaire-bijlage/models/tag';
 import type TagManager from 'frontend-reglementaire-bijlage/services/tag-manager';
@@ -597,6 +598,7 @@ export default class TemplateManagementEditController extends Controller {
       variableAutofillerPlugin(this.config.autofilledVariable),
       documentValidationPlugin(this.config.documentValidation),
       locationModalsPlugin(),
+      structureDndPlugin(),
     ];
   }
   get activeNode() {
